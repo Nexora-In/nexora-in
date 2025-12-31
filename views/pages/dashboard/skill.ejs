@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - NexOra-In</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-n">N</div>
+            <div class="logo-text">NexOra-In</div>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="/dashboard" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="/dashboard/network" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>Network</span>
+            </a>
+            <a href="/dashboard/opportunities" class="nav-link">
+                <i class="fas fa-briefcase"></i>
+                <span>Opportunities</span>
+            </a>
+            <a href="/dashboard/ai-recommendations" class="nav-link">
+                <i class="fas fa-robot"></i>
+                <span>AI Match</span>
+            </a>
+            <a href="/dashboard/profile" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        
+        <div class="auth-buttons">
+            <a href="/dashboard" class="btn btn-outline">Back to Dashboard</a>
+            <a href="/logout" class="btn btn-outline">Logout</a>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="page-header">
+            <h1><i class="fas fa-code"></i> My Skills</h1>
+            <p>Manage your skills to improve AI matching and discover better opportunities</p>
+        </div>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <%= error %>
+            </div>
+        <% } %>
+        
+        <% if (typeof success !== 'undefined' && success) { %>
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <%= success %>
+            </div>
+        <% } %>
+
+        <div class="skills-container">
+            <!-- Add Skill Form -->
+            <div class="add-skill-card">
+                <h2><i class="fas fa-plus-circle"></i> Add New Skill</h2>
+                <form class="skill-form" method="POST" action="/dashboard/skills/add">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="skillName">
+                                <i class="fas fa-code"></i> Skill Name
+                            </label>
+                            <input type="text" id="skillName" name="name" 
+                                   required placeholder="e.g., JavaScript, React, Node.js">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="skillLevel">
+                                <i class="fas fa-chart-line"></i> Proficiency Level
+                            </label>
+                            <select id="skillLevel" name="level" required>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate" selected>Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                                <option value="Expert">Expert</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Skill
+                    </button>
+                </form>
+            </div>
+
+            <!-- Skills List -->
+            <div class="skills-list-container">
+                <h2><i class="fas fa-list"></i> Your Skills (<%= skills.length %>)</h2>
+                
+                <% if (skills.length === 0) { %>
+                    <div class="empty-state">
+                        <i class="fas fa-code"></i>
+                        <h3>No skills added yet</h3>
+                        <p>Add your first skill to start improving your AI match score</p>
+                    </div>
+                <% } else { %>
+                    <div class="skills-grid">
+                        <% skills.forEach(skill => { %>
+                            <div class="skill-card <%= skill.level.toLowerCase() %>">
+                                <div class="skill-header">
+                                    <h3><%= skill.name %></h3>
+                                    <div class="skill-actions">
+                                        <% if (skill.verified) { %>
+                                            <span class="verified-badge" title="Verified by NexOra AI">
+                                                <i class="fas fa-check-circle"></i> Verified
+                                            </span>
+                                        <% } else { %>
+                                            <span class="verification-pending" title="Pending verification">
+                                                <i class="fas fa-clock"></i> Pending
+                                            </span>
+                                        <% } %>
+                                        
+                                        <form method="POST" action="/dashboard/skills/delete/<%= skill._id %>" 
+                                              class="delete-form" onsubmit="return confirm('Delete this skill?');">
+                                            <button type="submit" class="delete-btn" title="Delete skill">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                                
+                                <div class="skill-details">
+                                    <span class="level-badge <%= skill.level.toLowerCase() %>">
+                                        <%= skill.level %>
+                                    </span>
+                                    
+                                    <div class="skill-meta">
+                                        <span class="meta-item">
+                                            <i class="fas fa-brain"></i>
+                                            AI Score: +<%= skill.level === 'Beginner' ? '5' : 
+                                                         skill.level === 'Intermediate' ? '10' : 
+                                                         skill.level === 'Advanced' ? '15' : '20' %>
+                                        </span>
+                                        
+                                        <% if (skill.verifiedAt) { %>
+                                            <span class="meta-item">
+                                                <i class="fas fa-calendar-check"></i>
+                                                Verified: <%= new Date(skill.verifiedAt).toLocaleDateString() %>
+                                            </span>
+                                        <% } %>
+                                    </div>
+                                </div>
+                                
+                                <div class="skill-improvement">
+                                    <p class="improvement-tip">
+                                        <% if (skill.level === 'Beginner') { %>
+                                            <i class="fas fa-lightbulb"></i> 
+                                            Tip: Take online courses to reach Intermediate level
+                                        <% } else if (skill.level === 'Intermediate') { %>
+                                            <i class="fas fa-lightbulb"></i> 
+                                            Tip: Build projects to reach Advanced level
+                                        <% } else if (skill.level === 'Advanced') { %>
+                                            <i class="fas fa-lightbulb"></i> 
+                                            Tip: Mentor others to reach Expert level
+                                        <% } else { %>
+                                            <i class="fas fa-lightbulb"></i> 
+                                            Tip: You're an expert! Consider teaching this skill
+                                        <% } %>
+                                    </p>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                <% } %>
+            </div>
+
+            <!-- AI Analysis -->
+            <div class="ai-analysis-card">
+                <h2><i class="fas fa-robot"></i> AI Skill Analysis</h2>
+                <div class="analysis-content">
+                    <div class="ai-insight">
+                        <i class="fas fa-chart-bar"></i>
+                        <div class="insight-text">
+                            <h3>Skill Distribution</h3>
+                            <p>
+                                <% const levels = { Beginner: 0, Intermediate: 0, Advanced: 0, Expert: 0 };
+                                   skills.forEach(s => levels[s.level]++);
+                                %>
+                                You have <%= skills.length %> skills: 
+                                <%= levels.Beginner %> Beginner, 
+                                <%= levels.Intermediate %> Intermediate, 
+                                <%= levels.Advanced %> Advanced, 
+                                <%= levels.Expert %> Expert
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-insight">
+                        <i class="fas fa-bullseye"></i>
+                        <div class="insight-text">
+                            <h3>Recommendation</h3>
+                            <p>
+                                <% if (skills.length < 3) { %>
+                                    Add at least 3 more skills to significantly improve your AI match score.
+                                <% } else if (levels.Advanced + levels.Expert < 2) { %>
+                                    Focus on mastering 2 skills to Advanced/Expert level for better opportunities.
+                                <% } else { %>
+                                    Great skill diversity! Consider adding complementary skills like Project Management.
+                                <% } %>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-insight">
+                        <i class="fas fa-briefcase"></i>
+                        <div class="insight-text">
+                            <h3>Market Value</h3>
+                            <p>
+                                <% const highDemandSkills = ['JavaScript', 'Python', 'React', 'Node.js', 'AWS', 'Machine Learning'];
+                                   const userSkills = skills.map(s => s.name);
+                                   const matchingSkills = userSkills.filter(s => 
+                                       highDemandSkills.includes(s));
+                                %>
+                                You have <%= matchingSkills.length %> high-demand skills. 
+                                <% if (matchingSkills.length > 0) { %>
+                                    Great job on: <%= matchingSkills.join(', ') %>
+                                <% } else { %>
+                                    Consider learning JavaScript or Python for more opportunities.
+                                <% } %>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">
+                <div class="logo-n">N</div>
+                <div class="logo-text">NexOra-In</div>
+            </div>
+            <p class="footer-tagline">Unlocking Human Potential Worldwide</p>
+            <p class="copyright">© 2024 NexOra Global. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Auto-focus on skill name input
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillNameInput = document.getElementById('skillName');
+            if (skillNameInput) {
+                skillNameInput.focus();
+            }
+            
+            // Show success/error messages briefly
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    alert.style.opacity = '0';
+                    alert.style.transition = 'opacity 0.5s ease';
+                    setTimeout(() => alert.remove(), 500);
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>

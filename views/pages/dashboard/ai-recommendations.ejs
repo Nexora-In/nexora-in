@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - NexOra-In</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-n">N</div>
+            <div class="logo-text">NexOra-In</div>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="/dashboard" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="/dashboard/network" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>Network</span>
+            </a>
+            <a href="/dashboard/opportunities" class="nav-link">
+                <i class="fas fa-briefcase"></i>
+                <span>Opportunities</span>
+            </a>
+            <a href="/dashboard/ai-recommendations" class="nav-link active">
+                <i class="fas fa-robot"></i>
+                <span>AI Match</span>
+            </a>
+            <a href="/dashboard/profile" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        
+        <div class="auth-buttons">
+            <a href="/dashboard" class="btn btn-outline">Back to Dashboard</a>
+            <a href="/logout" class="btn btn-outline">Logout</a>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="page-header">
+            <h1><i class="fas fa-robot"></i> AI Recommendations</h1>
+            <p>Personalized skill and career recommendations powered by AI</p>
+        </div>
+
+        <div class="ai-recommendations-container">
+            <% if (recommendations && recommendations.length > 0) { %>
+                <div class="recommendations-grid">
+                    <% recommendations.forEach(rec => { %>
+                        <div class="recommendation-card">
+                            <div class="rec-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h3><%= rec.skill %></h3>
+                            <p class="rec-reason"><%= rec.reason %></p>
+                            
+                            <div class="rec-details">
+                                <div class="detail">
+                                    <i class="fas fa-book"></i>
+                                    <span>Resources: <%= rec.learningResources.join(', ') %></span>
+                                </div>
+                                <div class="detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Time: <%= rec.estimatedTime %></span>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary btn-block">
+                                <i class="fas fa-play"></i> Start Learning
+                            </button>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <div class="no-recommendations">
+                    <i class="fas fa-robot"></i>
+                    <h2>AI Analysis in Progress</h2>
+                    <p>Complete your profile and add skills to get personalized recommendations.</p>
+                    <div class="action-buttons">
+                        <a href="/dashboard/profile/edit" class="btn btn-primary">
+                            <i class="fas fa-user-edit"></i> Complete Profile
+                        </a>
+                        <a href="/dashboard/skills" class="btn btn-secondary">
+                            <i class="fas fa-code"></i> Add Skills
+                        </a>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">
+                <div class="logo-n">N</div>
+                <div class="logo-text">NexOra-In</div>
+            </div>
+            <p class="footer-tagline">Unlocking Human Potential Worldwide</p>
+            <p class="copyright">© 2024 NexOra Global. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

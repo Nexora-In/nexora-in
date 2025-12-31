@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - NexOra-In</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-n">N</div>
+            <div class="logo-text">NexOra-In</div>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="/dashboard" class="nav-link active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="/dashboard/network" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>Network</span>
+            </a>
+            <a href="/dashboard/opportunities" class="nav-link">
+                <i class="fas fa-briefcase"></i>
+                <span>Opportunities</span>
+            </a>
+            <a href="/dashboard/ai-recommendations" class="nav-link">
+                <i class="fas fa-robot"></i>
+                <span>AI Match</span>
+            </a>
+            <a href="/dashboard/profile" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        
+        <div class="auth-buttons">
+            <div class="user-dropdown">
+                <div class="user-info">
+                    <span class="welcome">Welcome, <%= user.fullName %></span>
+                    <div class="ai-score-badge">
+                        <i class="fas fa-brain"></i>
+                        AI Score: <strong><%= stats.aiScore %></strong>
+                    </div>
+                </div>
+                <a href="/logout" class="btn btn-outline">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- Stats Overview -->
+        <div class="stats-overview">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3><%= stats.connectionCount %></h3>
+                    <p>Connections</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div class="stat-info">
+                    <h3><%= stats.skillCount %></h3>
+                    <p>Skills</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="stat-info">
+                    <h3><%= stats.opportunityCount %></h3>
+                    <p>Opportunities</p>
+                </div>
+            </div>
+            
+            <div class="stat-card highlight">
+                <div class="stat-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="stat-info">
+                    <h3><%= stats.aiScore %></h3>
+                    <p>AI Match Score</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="actions-grid">
+                <a href="/dashboard/profile/edit" class="action-card">
+                    <i class="fas fa-user-edit"></i>
+                    <h3>Edit Profile</h3>
+                    <p>Update your information</p>
+                </a>
+                
+                <a href="/dashboard/skills" class="action-card">
+                    <i class="fas fa-code"></i>
+                    <h3>Add Skills</h3>
+                    <p>Increase your AI score</p>
+                </a>
+                
+                <a href="/dashboard/opportunities" class="action-card">
+                    <i class="fas fa-search"></i>
+                    <h3>Find Jobs</h3>
+                    <p>Browse opportunities</p>
+                </a>
+                
+                <a href="/dashboard/ai-recommendations" class="action-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Advice</h3>
+                    <p>Get skill recommendations</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+            <h2>Recent Activity</h2>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <i class="fas fa-user-plus activity-icon"></i>
+                    <div class="activity-content">
+                        <p>Welcome to NexOra-In! Start by completing your profile.</p>
+                        <span class="activity-time">Just now</span>
+                    </div>
+                </div>
+                
+                <% if (stats.skillCount === 0) { %>
+                <div class="activity-item">
+                    <i class="fas fa-code activity-icon"></i>
+                    <div class="activity-content">
+                        <p>Add your first skill to increase your AI match score.</p>
+                        <a href="/dashboard/skills" class="activity-action">Add Skill</a>
+                    </div>
+                </div>
+                <% } %>
+                
+                <div class="activity-item">
+                    <i class="fas fa-bullseye activity-icon"></i>
+                    <div class="activity-content">
+                        <p>Your AI score is <%= stats.aiScore %>. Add more skills to improve it.</p>
+                        <span class="activity-time">AI Analysis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">
+                <div class="logo-n">N</div>
+                <div class="logo-text">NexOra-In</div>
+            </div>
+            <p class="footer-tagline">Unlocking Human Potential Worldwide</p>
+            <p class="copyright">© 2024 NexOra Global. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - NexOra-In</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-n">N</div>
+            <div class="logo-text">NexOra-In</div>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="/dashboard" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="/dashboard/network" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>Network</span>
+            </a>
+            <a href="/dashboard/opportunities" class="nav-link">
+                <i class="fas fa-briefcase"></i>
+                <span>Opportunities</span>
+            </a>
+            <a href="/dashboard/ai-recommendations" class="nav-link">
+                <i class="fas fa-robot"></i>
+                <span>AI Match</span>
+            </a>
+            <a href="/dashboard/profile" class="nav-link active">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        
+        <div class="auth-buttons">
+            <a href="/dashboard" class="btn btn-outline">Back to Dashboard</a>
+            <a href="/logout" class="btn btn-outline">Logout</a>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <div class="avatar-large">
+                    <i class="fas fa-user"></i>
+                </div>
+                <a href="/dashboard/profile/edit" class="edit-avatar-btn">
+                    <i class="fas fa-camera"></i>
+                </a>
+            </div>
+            
+            <div class="profile-info">
+                <h1><%= user.fullName %></h1>
+                <p class="headline"><%= user.headline %></p>
+                <p class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <%= user.location || 'Location not specified' %>
+                </p>
+                <div class="profile-actions">
+                    <a href="/dashboard/profile/edit" class="btn btn-primary">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </a>
+                    <a href="/dashboard/skills" class="btn btn-secondary">
+                        <i class="fas fa-code"></i> Manage Skills
+                    </a>
+                </div>
+            </div>
+            
+            <div class="profile-stats">
+                <div class="ai-score-large">
+                    <div class="score-number"><%= user.aiScore %></div>
+                    <div class="score-label">AI Match Score</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-sections">
+            <!-- Bio Section -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-circle"></i> About</h2>
+                    <a href="/dashboard/profile/edit" class="section-edit">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                </div>
+                <div class="section-content">
+                    <% if (user.bio) { %>
+                        <p><%= user.bio %></p>
+                    <% } else { %>
+                        <p class="placeholder-text">
+                            <i class="fas fa-info-circle"></i>
+                            Add a bio to tell others about yourself
+                        </p>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-code"></i> Skills</h2>
+                    <a href="/dashboard/skills" class="section-edit">
+                        <i class="fas fa-plus"></i> Add Skill
+                    </a>
+                </div>
+                <div class="section-content">
+                    <% if (user.skills && user.skills.length > 0) { %>
+                        <div class="skills-list">
+                            <% user.skills.forEach(skill => { %>
+                                <div class="skill-tag <%= skill.level.toLowerCase() %>">
+                                    <%= skill.name %>
+                                    <span class="skill-level"><%= skill.level %></span>
+                                    <% if (skill.verified) { %>
+                                        <span class="skill-verified" title="Verified">
+                                            <i class="fas fa-check-circle"></i>
+                                        </span>
+                                    <% } %>
+                                </div>
+                            <% }); %>
+                        </div>
+                    <% } else { %>
+                        <p class="placeholder-text">
+                            <i class="fas fa-code"></i>
+                            No skills added yet. Add skills to increase your AI score.
+                        </p>
+                    <% } %>
+                </div>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-briefcase"></i> Experience</h2>
+                    <a href="/dashboard/profile/edit" class="section-edit">
+                        <i class="fas fa-plus"></i> Add Experience
+                    </a>
+                </div>
+                <div class="section-content">
+                    <% if (user.experience && user.experience.length > 0) { %>
+                        <div class="experience-list">
+                            <% user.experience.forEach(exp => { %>
+                                <div class="experience-item">
+                                    <h3><%= exp.title %></h3>
+                                    <p class="company"><%= exp.company %></p>
+                                    <p class="period">
+                                        <%= exp.startDate ? new Date(exp.startDate).getFullYear() : 'Present' %>
+                                        -
+                                        <%= exp.current ? 'Present' : (exp.endDate ? new Date(exp.endDate).getFullYear() : 'Present') %>
+                                    </p>
+                                    <% if (exp.description) { %>
+                                        <p class="description"><%= exp.description %></p>
+                                    <% } %>
+                                </div>
+                            <% }); %>
+                        </div>
+                    <% } else { %>
+                        <p class="placeholder-text">
+                            <i class="fas fa-briefcase"></i>
+                            Add your work experience
+                        </p>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">
+                <div class="logo-n">N</div>
+                <div class="logo-text">NexOra-In</div>
+            </div>
+            <p class="footer-tagline">Unlocking Human Potential Worldwide</p>
+            <p class="copyright">© 2024 NexOra Global. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

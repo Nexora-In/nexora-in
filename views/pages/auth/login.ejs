@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-header">
+            <a href="/" class="logo-link">
+                <div class="logo-n">N</div>
+                <div class="logo-text">NexOra-In</div>
+            </a>
+            <h1>Welcome Back</h1>
+            <p class="auth-subtitle">Sign in to continue your journey</p>
+        </div>
+        
+        <% if (error) { %>
+            <div class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <%= error %>
+            </div>
+        <% } %>
+        
+        <form class="auth-form" method="POST" action="/login">
+            <div class="form-group">
+                <label for="email">
+                    <i class="fas fa-envelope"></i> Email Address
+                </label>
+                <input type="email" id="email" name="email" 
+                       value="<%= email || '' %>" 
+                       required placeholder="you@example.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">
+                    <i class="fas fa-lock"></i> Password
+                </label>
+                <input type="password" id="password" name="password" 
+                       required placeholder="Your password">
+                <a href="/forgot-password" class="forgot-password">Forgot password?</a>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+            
+            <div class="divider">
+                <span>or</span>
+            </div>
+            
+            <a href="/register" class="btn btn-secondary btn-block">
+                <i class="fas fa-user-plus"></i> Create New Account
+            </a>
+        </form>
+        
+        <div class="auth-footer">
+            <p>New to NexOra-In? <a href="/register">Join now</a></p>
+            <p><a href="/"><i class="fas fa-arrow-left"></i> Back to home</a></p>
+        </div>
+    </div>
+</body>
+</html>

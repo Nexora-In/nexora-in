@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - NexOra-In</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-n">N</div>
+            <div class="logo-text">NexOra-In</div>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="/dashboard" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="/dashboard/network" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>Network</span>
+            </a>
+            <a href="/dashboard/opportunities" class="nav-link active">
+                <i class="fas fa-briefcase"></i>
+                <span>Opportunities</span>
+            </a>
+            <a href="/dashboard/ai-recommendations" class="nav-link">
+                <i class="fas fa-robot"></i>
+                <span>AI Match</span>
+            </a>
+            <a href="/dashboard/profile" class="nav-link">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        
+        <div class="auth-buttons">
+            <a href="/dashboard" class="btn btn-outline">Back to Dashboard</a>
+            <a href="/logout" class="btn btn-outline">Logout</a>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="page-header">
+            <h1><i class="fas fa-briefcase"></i> Opportunities</h1>
+            <p>AI-matched job opportunities and projects</p>
+        </div>
+
+        <div class="coming-soon-card">
+            <i class="fas fa-tools"></i>
+            <h2>Opportunities Feature Coming Soon!</h2>
+            <p>Our AI is working hard to match you with the best opportunities.</p>
+            <p>In the meantime, complete your profile and add skills to get better matches.</p>
+            
+            <div class="action-steps">
+                <div class="step">
+                    <i class="fas fa-user-check"></i>
+                    <h3>Complete Profile</h3>
+                    <p>Fill in all your details</p>
+                </div>
+                
+                <div class="step">
+                    <i class="fas fa-code"></i>
+                    <h3>Add Skills</h3>
+                    <p>List all your abilities</p>
+                </div>
+                
+                <div class="step">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Matching</h3>
+                    <p>Get personalized matches</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">
+                <div class="logo-n">N</div>
+                <div class="logo-text">NexOra-In</div>
+            </div>
+            <p class="footer-tagline">Unlocking Human Potential Worldwide</p>
+            <p class="copyright">© 2024 NexOra Global. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Add these inside the <head> section of home.ejs -->
+<meta name="description" content="NexOra-In: AI-powered human skill network connecting talent to global opportunities. Unlock your potential worldwide.">
+<meta name="keywords" content="talent, opportunities, AI matching, global jobs, remote work, skill development">
+<meta name="author" content="NexOra Global">
+<meta property="og:title" content="NexOra-In - Unlocking Human Potential Worldwide">
+<meta property="og:description" content="Where talent meets opportunity through AI-powered matching.">
+<meta property="og:image" content="/images/logo.png">
+<meta property="og:url" content="https://nexora-in.com">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="/images/logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Unlocking Human Potential Worldwide</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .stats-counter {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        .stats-label {
+            font-size: 18px;
+            color: var(--gray-600);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-n">N</div>
+            <div class="logo-text">NexOra-In</div>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="/" class="nav-link active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#how-it-works" class="nav-link">
+                <i class="fas fa-play-circle"></i>
+                <span>How It Works</span>
+            </a>
+            <a href="#features" class="nav-link">
+                <i class="fas fa-star"></i>
+                <span>Features</span>
+            </a>
+            <a href="#testimonials" class="nav-link">
+                <i class="fas fa-comments"></i>
+                <span>Success Stories</span>
+            </a>
+            <% if (isAuthenticated) { %>
+                <a href="/dashboard" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+            <% } %>
+        </nav>
+        
+        <div class="auth-buttons">
+            <% if (isAuthenticated) { %>
+                <span class="welcome-text">Welcome, <%= user.fullName %></span>
+                <a href="/dashboard" class="btn btn-primary">Go to Dashboard</a>
+                <a href="/logout" class="btn btn-outline">Logout</a>
+            <% } else { %>
+                <a href="/login" class="btn btn-outline">Sign In</a>
+                <a href="/register" class="btn btn-primary">Join Free</a>
+            <% } %>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Unlock Your <span class="highlight">Global Potential</span></h1>
+                <p class="tagline"><%= tagline %></p>
+                <p class="hero-description">
+                    NexOra-In connects your <strong>real skills</strong> directly to worldwide opportunities using 
+                    <strong>AI-powered matching</strong>. No intermediaries. No borders. Just talent meeting opportunity.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stats-counter" id="userCount">0</div>
+                        <div class="stats-label">Talents Connected</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stats-counter" id="opportunityCount">0</div>
+                        <div class="stats-label">Opportunities</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stats-counter" id="countryCount">0</div>
+                        <div class="stats-label">Countries</div>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <% if (isAuthenticated) { %>
+                        <a href="/dashboard" class="btn btn-primary btn-large">
+                            <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                        </a>
+                        <a href="/dashboard/opportunities" class="btn btn-secondary btn-large">
+                            <i class="fas fa-briefcase"></i> Browse Opportunities
+                        </a>
+                    <% } else { %>
+                        <a href="/register" class="btn btn-primary btn-large">
+                            <i class="fas fa-user-plus"></i> Start Your Journey
+                        </a>
+                        <a href="#how-it-works" class="btn btn-secondary btn-large">
+                            <i class="fas fa-play-circle"></i> See How It Works
+                        </a>
+                    <% } %>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="floating-card card1">
+                    <i class="fas fa-briefcase"></i>
+                    <h4>Remote Job</h4>
+                    <p>Software Developer</p>
+                    <span class="salary">$85,000/year</span>
+                </div>
+                <div class="floating-card card2">
+                    <i class="fas fa-project-diagram"></i>
+                    <h4>AI Project</h4>
+                    <p>Machine Learning</p>
+                    <span class="salary">$15,000/project</span>
+                </div>
+                <div class="floating-card card3">
+                    <i class="fas fa-globe"></i>
+                    <h4>Global Team</h4>
+                    <p>Product Design</p>
+                    <span class="salary">$45/hour</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section how-it-works">
+        <div class="container">
+            <h2 class="section-title">How NexOra-In Works</h2>
+            <p class="section-subtitle">Four simple steps to unlock global opportunities</p>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Create Profile</h3>
+                    <p>Sign up and tell us about your skills, experience, and aspirations</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Skill Mapping</h3>
+                    <p>Our AI analyzes and verifies your real capabilities</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Smart Matching</h3>
+                    <p>Get matched with opportunities that fit your skills and goals</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Start Working</h3>
+                    <p>Connect with global clients and teams directly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section features">
+        <div class="container">
+            <h2 class="section-title">Why Choose NexOra-In</h2>
+            <p class="section-subtitle">Designed for the future of work</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon ai-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered Matching</h3>
+                    <p>Advanced algorithms match your skills with the perfect opportunities, not just keywords.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon global-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3>Global Reach</h3>
+                    <p>Access opportunities from anywhere in the world. No geographic limitations.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon skill-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Skill Development</h3>
+                    <p>AI recommends skills to learn for better opportunities and career growth.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon secure-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Payments</h3>
+                    <p>Protected transactions and fair compensation for your work.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon community-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Professional Network</h3>
+                    <p>Connect with other professionals and build your global network.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon realtime-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Real-time Updates</h3>
+                    <p>Get instant notifications about new opportunities that match your profile.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section id="testimonials" class="section testimonials">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            <p class="section-subtitle">See how talents are unlocking their potential</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left"></i>
+                        <p>NexOra-In connected me with a startup in Germany. As a developer in Zimbabwe, I never thought I'd work internationally.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Tendai M.</h4>
+                            <p>Full-Stack Developer · Harare</p>
+                            <div class="author-stats">
+                                <span><i class="fas fa-briefcase"></i> $75,000/year</span>
+                                <span><i class="fas fa-brain"></i> AI Score: 92</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left"></i>
+                        <p>The AI skill matching is incredible. It recommended I learn React, and within 3 months I landed a project with a US company.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah K.</h4>
+                            <p>Frontend Developer · Nairobi</p>
+                            <div class="author-stats">
+                                <span><i class="fas fa-briefcase"></i> $25,000/project</span>
+                                <span><i class="fas fa-brain"></i> AI Score: 85</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left"></i>
+                        <p>From zero opportunities to 3 international clients in 6 months. NexOra-In changed my career trajectory completely.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>David O.</h4>
+                            <p>UI/UX Designer · Lagos</p>
+                            <div class="author-stats">
+                                <span><i class="fas fa-briefcase"></i> $50/hour</span>
+                                <span><i class="fas fa-brain"></i> AI Score: 88</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Unlock Your Potential?</h2>
+                <p>Join thousands of talents who are already connecting with global opportunities.</p>
+                
+                <div class="cta-buttons">
+                    <% if (isAuthenticated) { %>
+                        <a href="/dashboard/opportunities" class="btn btn-primary btn-xlarge">
+                            <i class="fas fa-briefcase"></i> Find Opportunities Now
+                        </a>
+                        <a href="/dashboard/profile/edit" class="btn btn-secondary btn-xlarge">
+                            <i class="fas fa-user-edit"></i> Improve Your Profile
+                        </a>
+                    <% } else { %>
+                        <a href="/register" class="btn btn-primary btn-xlarge">
+                            <i class="fas fa-user-plus"></i> Join Free Today
+                        </a>
+                        <a href="/login" class="btn btn-secondary btn-xlarge">
+                            <i class="fas fa-sign-in-alt"></i> Sign In to Continue
+                        </a>
+                    <% } %>
+                </div>
+                
+                <div class="trust-badges">
+                    <div class="badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure & Protected</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-globe"></i>
+                        <span>Global Network</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-clock"></i>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-n">N</div>
+                        <div class="logo-text">NexOra-In</div>
+                    </div>
+                    <p class="footer-tagline">Unlocking Human Potential Worldwide</p>
+                    <p class="footer-description">
+                        Connecting real talent with real opportunities through AI-powered matching.
+                    </p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Platform</h3>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <% if (isAuthenticated) { %>
+                            <li><a href="/dashboard">Dashboard</a></li>
+                            <li><a href="/dashboard/opportunities">Opportunities</a></li>
+                            <li><a href="/dashboard/network">Network</a></li>
+                        <% } else { %>
+                            <li><a href="/register">Sign Up</a></li>
+                            <li><a href="/login">Sign In</a></li>
+                        <% } %>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 NexOra Global. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="/js/home.js"></script>
+    <script>
+        // Animated counters
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16); // 60fps
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+
+        // Animate stats when in viewport
+        function animateStats() {
+            const userCount = document.getElementById('userCount');
+            const opportunityCount = document.getElementById('opportunityCount');
+            const countryCount = document.getElementById('countryCount');
+            
+            if (userCount && opportunityCount && countryCount) {
+                animateCounter(userCount, 12580, 2000);
+                animateCounter(opportunityCount, 3450, 2000);
+                animateCounter(countryCount, 156, 2000);
+            }
+        }
+
+        // Run when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate stats
+            setTimeout(animateStats, 500);
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (this.getAttribute('href') === '#') return;
+                    
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Highlight active nav link on scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('.nav-link');
+                
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}` || 
+                        (current === '' && link.getAttribute('href') === '/')) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

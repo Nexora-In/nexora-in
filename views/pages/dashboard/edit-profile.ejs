@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - NexOra-In</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-n">N</div>
+            <div class="logo-text">NexOra-In</div>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="/dashboard" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="/dashboard/network" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>Network</span>
+            </a>
+            <a href="/dashboard/opportunities" class="nav-link">
+                <i class="fas fa-briefcase"></i>
+                <span>Opportunities</span>
+            </a>
+            <a href="/dashboard/ai-recommendations" class="nav-link">
+                <i class="fas fa-robot"></i>
+                <span>AI Match</span>
+            </a>
+            <a href="/dashboard/profile" class="nav-link active">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+        
+        <div class="auth-buttons">
+            <a href="/dashboard/profile" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i> Back to Profile
+            </a>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="page-header">
+            <h1><i class="fas fa-user-edit"></i> Edit Profile</h1>
+            <p>Update your information to improve AI matching accuracy</p>
+        </div>
+
+        <% if (error) { %>
+            <div class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <%= error %>
+            </div>
+        <% } %>
+        
+        <% if (success) { %>
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <%= success %>
+            </div>
+        <% } %>
+
+        <form class="edit-profile-form" method="POST" action="/dashboard/profile/edit">
+            <div class="form-section">
+                <h2><i class="fas fa-id-card"></i> Basic Information</h2>
+                
+                <div class="form-group">
+                    <label for="fullName">
+                        <i class="fas fa-user"></i> Full Name
+                    </label>
+                    <input type="text" id="fullName" name="fullName" 
+                           value="<%= user.fullName || '' %>" 
+                           required placeholder="Your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="headline">
+                        <i class="fas fa-briefcase"></i> Professional Headline
+                    </label>
+                    <input type="text" id="headline" name="headline" 
+                           value="<%= user.headline || '' %>" 
+                           placeholder="e.g., Software Developer | AI Enthusiast">
+                    <small class="form-help">This appears below your name in search results</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">
+                        <i class="fas fa-map-marker-alt"></i> Location
+                    </label>
+                    <input type="text" id="location" name="location" 
+                           value="<%= user.location || '' %>" 
+                           placeholder="e.g., Harare, Zimbabwe">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2><i class="fas fa-file-alt"></i> About/Bio</h2>
+                
+                <div class="form-group">
+                    <label for="bio">
+                        <i class="fas fa-edit"></i> Professional Summary
+                    </label>
+                    <textarea id="bio" name="bio" rows="6" 
+                              placeholder="Tell us about yourself, your experience, and what you're looking for..."><%= user.bio || '' %></textarea>
+                    <small class="form-help">Max 500 characters. This helps AI match you better.</small>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2><i class="fas fa-graduation-cap"></i> Education (Coming Soon)</h2>
+                <div class="coming-soon">
+                    <i class="fas fa-clock"></i>
+                    <p>Education section will be available in the next update</p>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2><i class="fas fa-briefcase"></i> Experience (Coming Soon)</h2>
+                <div class="coming-soon">
+                    <i class="fas fa-clock"></i>
+                    <p>Experience section will be available in the next update</p>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-large">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+                <a href="/dashboard/profile" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">
+                <div class="logo-n">N</div>
+                <div class="logo-text">NexOra-In</div>
+            </div>
+            <p class="footer-tagline">Unlocking Human Potential Worldwide</p>
+            <p class="copyright">© 2024 NexOra Global. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Character counter for bio
+        const bioTextarea = document.getElementById('bio');
+        const bioCounter = document.createElement('div');
+        bioCounter.className = 'char-counter';
+        bioTextarea.parentNode.appendChild(bioCounter);
+        
+        function updateCharCounter() {
+            const length = bioTextarea.value.length;
+            bioCounter.textContent = `${length}/500 characters`;
+            if (length > 500) {
+                bioCounter.style.color = 'var(--danger)';
+            } else if (length > 400) {
+                bioCounter.style.color = 'var(--warning)';
+            } else {
+                bioCounter.style.color = 'var(--gray-500)';
+            }
+        }
+        
+        bioTextarea.addEventListener('input', updateCharCounter);
+        updateCharCounter();
+        
+        // Auto-hide alerts
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(alert => {
+            setTimeout(() => {
+                alert.style.opacity = '0';
+                alert.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => alert.remove(), 500);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
